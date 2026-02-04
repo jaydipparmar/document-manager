@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-color: #FFFDF1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    background-color: #FFFDF1;
+    padding: 20px;
+}
+
+/* Header */
+h2 {
+    text-align: center;
+    color: #562F00;
+    margin-bottom: 20px;
+}
+
+/* Upload Card */
+.upload-box {
+    background-color: #FFCE99;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(86, 47, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Inputs */
+input[type="file"],
+input[type="text"] {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background-color: #FFFDF1;
+    font-size: 14px;
+    color: #562F00;
+}
+
+input::placeholder {
+    color: #8a5a2d;
+}
+
+/* Button */
+button {
+    background-color: #FF9644;
+    color: #FFFDF1;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #e67f2f;
+}
+
+/* Documents */
+#output {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+/* Document Card */
+.doc-card {
+    background-color: #FFCE99;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(86, 47, 0, 0.15);
+}
+
+.doc-card h4 {
+    font-size: 14px;
+    color: #562F00;
+    margin-bottom: 8px;
+}
+
+.doc-card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+/* Fullscreen Viewer */
+.viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(86, 47, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.viewer img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#closeViewer {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 26px;
+    color: #FFFDF1;
+    cursor: pointer;
+}
