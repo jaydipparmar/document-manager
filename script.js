@@ -88,3 +88,22 @@ closeViewer.addEventListener("click", () => {
     viewer.style.display = "none";
     viewerImg.src = "";
 });
+
+
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open("app-cache").then(cache => {
+      return cache.addAll([
+        "/",
+        "/index.html",
+        "/style.css",
+        "/script.js"
+      ]);
+    })
+  );
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+
